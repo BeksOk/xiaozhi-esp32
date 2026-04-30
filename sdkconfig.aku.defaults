@@ -1,0 +1,31 @@
+# Aku — overrides applied on top of sdkconfig.defaults + sdkconfig.defaults.esp32s3
+# Build with:
+#   $env:SDKCONFIG_DEFAULTS = "sdkconfig.defaults;sdkconfig.defaults.esp32s3;sdkconfig.aku.defaults"
+#   idf.py set-target esp32s3
+#   idf.py build
+
+# Target hardware: Spotpear ESP32-S3-1.28-BOX (round 1.28" GC9A01 + ES8311 + CST816D)
+CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI=n
+CONFIG_BOARD_TYPE_SPOTPEAR_ESP32_S3_1_28_BOX=y
+
+# Hardcode our OTA endpoint so the firmware does not contact xiaozhi.me.
+# This URL is read by main/ota.cc::CheckVersion when NVS "wifi"/"ota_url" is empty.
+CONFIG_OTA_URL="http://192.168.137.1:8000/xiaozhi/v1/"
+
+# Russian UI text
+CONFIG_LANGUAGE_RU_RU=y
+
+# managed_components/espressif2022__esp_emote_gfx uses %d/%lu for uint32_t,
+# which GCC 14 in IDF 5.4 toolchain treats as errors. Disable these new warnings
+# (the underlying code is fine, just stricter format checking).
+CONFIG_COMPILER_DISABLE_GCC12_WARNINGS=y
+CONFIG_COMPILER_DISABLE_GCC13_WARNINGS=y
+CONFIG_COMPILER_DISABLE_GCC14_WARNINGS=y
+
+# Use websocket transport (default in xiaozhi). Skip MQTT.
+
+# Wake word: "Jarvis" (English). Default was wn9_nihaoxiaozhi_tts (Chinese).
+# AFE wake-word path is enabled automatically on ESP32-S3 + SPIRAM.
+CONFIG_USE_AFE_WAKE_WORD=y
+CONFIG_SR_WN_WN9_NIHAOXIAOZHI_TTS=n
+CONFIG_SR_WN_WN9_JARVIS_TTS=y
