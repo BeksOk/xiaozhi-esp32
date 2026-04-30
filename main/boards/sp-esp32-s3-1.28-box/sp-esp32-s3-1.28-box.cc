@@ -363,14 +363,14 @@ private:
     }
 
     void InitializeButtons() {
+        // Aku: short BOOT click is ALWAYS chat — never setup mode.
+        // A child accidentally pressing BOOT during startup must not wipe Wi-Fi.
         boot_button_.OnClick([this]() {
-            auto& app = Application::GetInstance();
-            // During startup (before connected), pressing BOOT button enters Wi-Fi config mode without reboot
-            if (app.GetDeviceState() == kDeviceStateStarting) {
-                EnterWifiConfigMode();
-                return;
-            }
-            app.ToggleChatState();
+            Application::GetInstance().ToggleChatState();
+        });
+        // Setup mode is only reachable via long-press (>=5 seconds).
+        boot_button_.OnLongPress([this]() {
+            EnterWifiConfigMode();
         });
     }
 
