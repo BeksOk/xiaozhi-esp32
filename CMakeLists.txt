@@ -12,3 +12,8 @@ add_compile_options(-Wno-missing-field-initializers)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(xiaozhi)
 
+# managed_components/espressif2022__esp_emote_gfx uses %d/%lu for uint32_t,
+# which GCC 14 (IDF 5.4 toolchain) flags. Demote format errors to warnings.
+# Must come AFTER project() so IDF build properties exist.
+idf_build_set_property(COMPILE_OPTIONS "-Wno-error=format" APPEND)
+
