@@ -1,0 +1,14 @@
+--- a/src/core/gfx_refr.c
++++ b/src/core/gfx_refr.c
+@@ -114,8 +114,9 @@
+                 /* Mark 'src_idx' as merged into 'dst_idx' */
+                 ctx->disp.area_merged[src_idx] = 1;
+
+-                ESP_LOGD(TAG, "Merged area [%d] into [%d], saved %lu pixels",
+-                         src_idx, dst_idx, separate_size - merged_size);
++                ESP_LOGD(TAG, "Merged area [%u] into [%u], saved %u pixels",
++                         (unsigned)src_idx, (unsigned)dst_idx,
++                         (unsigned)(separate_size - merged_size));
+             }
+         }
+     }
