@@ -41,12 +41,9 @@ Ota::~Ota() {
 }
 
 std::string Ota::GetCheckVersionUrl() {
-    Settings settings("wifi", false);
-    std::string url = settings.GetString("ota_url");
-    if (url.empty()) {
-        url = CONFIG_OTA_URL;
-    }
-    return url;
+    // Aku build: always use the compile-time URL, ignore any NVS override
+    // left over from a previous firmware. Removes the need to wipe NVS.
+    return CONFIG_OTA_URL;
 }
 
 std::unique_ptr<Http> Ota::SetupHttp() {
